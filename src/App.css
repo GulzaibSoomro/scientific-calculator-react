@@ -1,0 +1,237 @@
+/* src/App.css */
+
+/* Global styles */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f4f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Minimum height to center content vertically */
+  min-height: 100vh; 
+  margin: 0;
+  padding: 20px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+/* Calculator Container - Layout change for history */
+.calculator-container {
+    display: flex;
+    gap: 30px; /* Space between calculator and history */
+    /* Ensure layout wraps for mobile view */
+    flex-wrap: wrap; 
+    justify-content: center;
+    max-width: 900px;
+}
+
+/* Calculator Box */
+.calculator {
+  background: #202020;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 350px;
+  padding: 20px;
+  /* Ensure calculator box doesn't shrink unnecessarily */
+  min-width: 320px; 
+}
+
+/* Mode Display (DEG/RAD and Memory) */
+.mode-display {
+    color: #4CAF50;
+    text-align: right;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    background: #3a3a3a;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+/* Display Screen */
+.display {
+  background: #3a3a3a;
+  color: #ffffff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  text-align: right;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  overflow: hidden;
+}
+
+.display .input {
+  font-size: 1.2em;
+  color: #ccc;
+  min-height: 25px;
+  white-space: nowrap;
+  overflow-x: auto; /* Scroll horizontally if input is too long */
+}
+
+.display .result {
+  font-size: 2em;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+/* Keypad Layout */
+.keypad {
+  /* 5 columns maintain karna */
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 10px;
+}
+
+/* Button Styles */
+.key {
+  background-color: #505050;
+  color: white;
+  border: none;
+  padding: 15px 5px; 
+  font-size: 1.1em;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  font-weight: bold;
+}
+
+.key:hover {
+  background-color: #686868;
+  transform: translateY(-1px);
+}
+
+.key:active {
+    transform: translateY(1px);
+}
+
+/* Special button colors */
+
+/* Operators (+, -, *, /) */
+.operator {
+  background-color: #FF9500;
+  color: white;
+}
+
+/* Control buttons (AC, C) */
+.control {
+  background-color: #D32F2F; /* Red */
+}
+
+/* Scientific functions (sin, cos, tan, log, etc.) */
+.function {
+  background-color: #007bff; /* Blue */
+  font-size: 0.9em;
+}
+
+/* Memory Buttons */
+.memory {
+    background-color: #6c757d; /* Grey for memory */
+    font-size: 0.8em;
+}
+
+/* Equals button */
+.equals {
+  background-color: #4CAF50; /* Green */
+}
+
+/* --- History Styles --- */
+.history {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    max-height: 550px;
+    overflow-y: auto;
+}
+
+.history h2 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.history ul {
+    list-style: none;
+    padding: 0;
+}
+
+.history li {
+    border-bottom: 1px dotted #ccc;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9em;
+}
+
+.history-input {
+    color: #777;
+    margin-bottom: 3px;
+    font-size: 0.8em;
+}
+
+.history-result {
+    font-weight: bold;
+    color: #333;
+}
+
+.history button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.history button:hover {
+    background-color: #d32f2f;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 650px) {
+    .calculator-container {
+        flex-direction: column; /* Stack calculator and history vertically */
+        align-items: center;
+    }
+
+    .calculator, .history {
+        width: 100%;
+        max-width: 350px; /* Keep width constrained on mobile */
+        margin-bottom: 20px;
+    }
+}
+
+/* Footer (Gulzaib's Name) */
+footer {
+    margin-top: 30px;
+    color: #555;
+    font-size: 0.9em;
+    text-align: center;
+    width: 100%;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+}
+
+footer p {
+    margin: 5px 0;
+}
